@@ -749,7 +749,7 @@ main #baikonur{width:100vw;margin:74px calc(50% - 50vw) 0;padding:0;height:185vh
 .figure-track{min-width:0}
 .figure-track::after{content:"";display:block;height:calc(var(--steps)*36vh)}
 .figure-track>.fig{position:sticky;top:78px;margin:0;overflow:hidden}
-.fig-stage .vcanvas{max-height:51vh;object-fit:contain}
+.fig-stage > .vcanvas{width:100%;height:auto;aspect-ratio:16/9}
 .game{margin:36px 0;overflow:hidden}.game-head h3{color:#981427}
 .br{background:white;border-radius:20px;box-shadow:none}.br h4{font-size:19px}
 #theory .goal{margin:0 0 24px;border-left:6px solid #bd1427}
@@ -768,7 +768,7 @@ main #baikonur{width:100vw;margin:74px calc(50% - 50vw) 0;padding:0;height:185vh
  .fig-cap{font-size:14px}.game-body{padding:14px}
  .fig-head .lens-tabs{min-width:0!important;flex-wrap:wrap}
 }
-@media(max-height:650px){.figure-track>.fig{top:64px}.fig-stage .vcanvas{max-height:38vh}#spacePage p{font-size:12px;margin:4px}#spacePage .right{bottom:2%}}
+@media(max-height:650px){.figure-track>.fig{top:64px}#spacePage p{font-size:12px;margin:4px}#spacePage .right{bottom:2%}}
 </style><div class="bar" data-page>
   <div class="wrap bar-in">
     <div class="brand">Dala <b>EDU</b></div><div id="reading"></div><nav class="stages"<nav class="stages" aria-label="Этапы урока">
@@ -1301,7 +1301,7 @@ main #baikonur{width:100vw;margin:74px calc(50% - 50vw) 0;padding:0;height:185vh
 
 <!-- ========== REFLECT ========== -->
 <section class="stagesec" id="reflect" data-st="reflect">
-  <div class="sec-head"><span class="sec-tag">ИТОГИ</span><h2>Что для тебя физика?</h2><p class="sec-sub">13–15 мин · сравни с предсказанием, запиши своими словами, оцени себя</p></div>
+  <div class="sec-head"><span class="sec-tag">ИТОГИ</span><h2>Что для тебя физика?</h2><p class="sec-sub">13–15 мин · сравни свой прогноз с объяснением</p></div>
   <div class="fx"><span>Formula · REFLECT</span><span>Открытый вопрос из Notion «Concept»</span><span>Оцени себя</span></div>
   <div class="card stack">
     <h3>Твоё предсказание и ответ</h3>
@@ -1309,36 +1309,11 @@ main #baikonur{width:100vw;margin:74px calc(50% - 50vw) 0;padding:0;height:185vh
       <div><div class="lab">НАУКА ГОВОРИТ</div><p style="margin-top:6px"><b>A, физика.</b> Свист — звуковое явление: струя пара заставляет колебаться воздух в свистке. Кипение — тепловое явление, вода остаётся водой. Химия появляется только с накипью.</p></div></div>
     <p class="note" id="cmpNote">Ошибиться в предсказании нормально: так мозг лучше запоминает правильный ответ.</p>
   </div>
-  <div class="grid2 mt">
-    <div class="card stack">
-      <h3>Журнал: что для тебя физика?</h3>
-      <div class="prompts" id="metaQ"><button>Для меня физика — это…</button><button>Самым неожиданным было…</button><button>Я заметил физику, когда…</button><button>Хочу узнать, почему…</button></div>
-      <textarea id="journal" placeholder="2–3 предложения своими словами…"></textarea>
-      <div class="row"><button class="btn" id="jSave">Сохранить</button></div>
-      <p class="small" id="jOut"></p>
-    </div>
-    <div class="card stack">
-      <h3>Самооценка по критериям урока</h3>
-      <div class="scale" id="selfScale">
-        <span>Могу объяснить, что изучает физика</span><div class="btns" data-k="0"></div>
-        <span>Отличаю физику от химии и биологии</span><div class="btns" data-k="1"></div>
-        <span>Привожу примеры всех 6 видов явлений</span><div class="btns" data-k="2"></div>
-        <span>Распознаю вид явления по описанию</span><div class="btns" data-k="3"></div>
-      </div>
-      <p class="small muted" id="selfOut">1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.</p>
-    </div>
-  </div>
-  <div class="card stack cmap mt">
-    <h3>Карта понятий: нажми на понятие</h3>
-    <div style="overflow-x:auto"><svg id="cmap" viewBox="0 0 900 440" style="min-width:600px" role="img" aria-label="Карта понятий урока"></svg></div>
-  </div>
 </section>
 
 <!-- ========== REPEAT ========== -->
 <section class="stagesec" id="repeat" data-st="repeat">
-  <div class="sec-head"><span class="sec-tag">ПОВТОР</span><h2>Закрепляем и идём дальше</h2><p class="sec-sub">Интервальное повторение · бейдж · мини-проект с инструкцией</p></div>
-  <div class="fx"><span>Formula · REPEAT: День 1 → День 3 → Неделя → Месяц</span></div>
-  <div class="card stack"><h3>Твой график повторений</h3><div class="timeline" id="tl"></div></div>
+  <div class="sec-head"><span class="sec-tag">ПОВТОР</span><h2>Закрепляем и идём дальше</h2><p class="sec-sub">Бейдж и мини-проект с инструкцией</p></div>
   <div class="card stack mt">
     <div class="badge locked" id="badge">
       <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 4 74 20v28c0 16-14 26-32 32C24 74 10 64 10 48V20z" fill="var(--amber)"/><path d="M42 12 66 24v23c0 12-10 20-24 25C28 67 18 59 18 47V24z" fill="var(--ink)"/><circle cx="38" cy="38" r="11" fill="none" stroke="var(--amber)" stroke-width="4"/><path d="M46 46 56 56" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/></svg>
@@ -1451,6 +1426,25 @@ main #baikonur{width:100vw;margin:74px calc(50% - 50vw) 0;padding:0;height:185vh
   </div>
   </details>
 
+  <div class="grid2 mt">
+    <div class="card stack">
+      <h3>Журнал: что для тебя физика?</h3>
+      <div class="prompts" id="metaQ"><button>Для меня физика — это…</button><button>Самым неожиданным было…</button><button>Я заметил физику, когда…</button><button>Хочу узнать, почему…</button></div>
+      <textarea id="journal" placeholder="2–3 предложения своими словами…"></textarea>
+      <div class="row"><button class="btn" id="jSave">Сохранить</button></div>
+      <p class="small" id="jOut"></p>
+    </div>
+    <div class="card stack">
+      <h3>Самооценка по критериям урока</h3>
+      <div class="scale" id="selfScale">
+        <span>Могу объяснить, что изучает физика</span><div class="btns" data-k="0"></div>
+        <span>Отличаю физику от химии и биологии</span><div class="btns" data-k="1"></div>
+        <span>Привожу примеры всех 6 видов явлений</span><div class="btns" data-k="2"></div>
+        <span>Распознаю вид явления по описанию</span><div class="btns" data-k="3"></div>
+      </div>
+      <p class="small muted" id="selfOut">1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ========== METHOD ========== -->
@@ -1753,8 +1747,6 @@ function obHuman(ctx,t){ctx.save();const g=ctx.createLinearGradient(0,-230,0,230
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-178,42,0,TAU);ctx.fill();
   ctx.beginPath();ctx.moveTo(-62,-118);ctx.quadraticCurveTo(0,-140,62,-118);ctx.lineTo(74,20);ctx.lineTo(44,24);ctx.lineTo(40,-50);ctx.lineTo(30,30);ctx.lineTo(36,226);ctx.lineTo(8,226);ctx.lineTo(0,70);ctx.lineTo(-8,226);ctx.lineTo(-36,226);ctx.lineTo(-30,30);ctx.lineTo(-40,-50);ctx.lineTo(-44,24);ctx.lineTo(-74,20);ctx.closePath();ctx.fill();
   ctx.fillStyle='#BFF1B8';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-16,-190,14,20,-.4,0,TAU);ctx.fill();ctx.globalAlpha=1;
-  // phone glow in hand
-  sphere(ctx,58,16,10,'#E8FBFF',P.cyan,P.cyan);
   ctx.strokeStyle='rgba(234,242,247,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(130,-220);ctx.lineTo(130,226);ctx.moveTo(120,-220);ctx.lineTo(140,-220);ctx.moveTo(120,226);ctx.lineTo(140,226);ctx.stroke();
   text(ctx,'≈ 1,6 м',150,8,{font:F.mono,size:26,color:P.ink});ctx.restore()}
 const CONT=[[[-.55,-.35],[-.2,-.5],[.05,-.3],[-.1,-.05],[-.45,0],[-.6,-.2]],[[.1,.05],[.4,-.05],[.55,.2],[.35,.5],[.1,.4]],[[-.6,.25],[-.35,.2],[-.3,.45],[-.55,.55]],[[.5,-.55],[.8,-.45],[.75,-.2],[.5,-.25]]];
@@ -2231,7 +2223,7 @@ part('canvas visuals',()=>{
   // hero
   // scale fig
   const sf=$('.fig[data-fig="scale"]'),sc=sf.querySelector&&sf.querySelector('canvas.vcanvas');
-  if(sc&&sc._anim){const a=sc._anim;a.params.z=0;a.target=0;a.pre=dt=>{a.params.z+=(a.target-a.params.z)*Math.min(1,dt*2.6)};sf._onStep=i=>{a.target=i-1}}
+  if(sc&&sc._anim){const a=sc._anim;a.params.z=0;a.target=0;a.pre=dt=>{const gap=a.target-a.params.z; a.params.z=Math.abs(gap)<0.005?a.target:a.params.z+gap*Math.min(1,dt*2.6)};sf._onStep=i=>{a.target=i-1}}
   // kettle
   const kc=$('#lensFig canvas.vcanvas');if(kc._anim)kc._anim.params.lens=0;
   // molecules / burn
@@ -2685,26 +2677,6 @@ function paintSelf(){$$('#selfScale .btns').forEach(box=>{const k=+box.dataset.k
   const low=selfV.map((v,i)=>[v,i]).filter(([v])=>v&&v<3).map(([,i])=>['что изучает физика','физика / химия / биология','примеры 6 видов','распознавание вида'][i]);
   $('#selfOut').textContent=low.length?'Первым на повторение: '+low.join(', ')+'.':'1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.'}
 paintSelf();
-const cm=$('#cmap');
-const nodes={nat:[450,48,'Природа','nat'],phys:[160,168,'Физика','phys'],chem:[450,168,'Химия','chem'],bio:[740,168,'Биология','bio'],ph:[160,290,'Физическое явление','phys'],types:[160,400,'6 видов явлений','phys'],newv:[600,290,'Новое вещество','chem']};
-const edges=[['nat','phys','изучают'],['nat','chem','изучают'],['nat','bio','изучают'],['phys','ph','изучает'],['ph','types','делятся на'],['chem','newv','превращения в'],['ph','newv','вещество НЕ меняется']];
-const nw=k=>nodes[k][2].length*9.6+40,NH=40;
-function clipPt(k,tx,ty){const [x,y]=nodes[k],w=nw(k)/2+4,h=NH/2+4,dx=tx-x,dy=ty-y;const s=Math.min(dx?w/Math.abs(dx):1e9,dy?h/Math.abs(dy):1e9);return [x+dx*s,y+dy*s]}
-drawCM=function(){cm.innerHTML='<defs><marker id="cmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>';
-  edges.forEach(([a,b,t])=>{const [x1,y1]=nodes[a],[x2,y2]=nodes[b];const [sx,sy]=clipPt(a,x2,y2),[ex,ey]=clipPt(b,x1,y1);const mx=(sx+ex)/2,my=(sy+ey)/2;const lw=t.length*7.1+18;
-    const g=document.createElementNS(NS,'g');g.setAttribute('class','edge');g.dataset.a=a;g.dataset.b=b;
-    g.innerHTML=`<path d="M${sx} ${sy} L${ex} ${ey}" marker-end="url(#cmArrow)"/><g class="lbl"><rect x="${mx-lw/2}" y="${my-12}" width="${lw}" height="24" rx="12"/><text x="${mx}" y="${my+4.5}" text-anchor="middle">${t}</text></g>`;cm.appendChild(g)});
-  Object.entries(nodes).forEach(([k,[x,y,t,kind]])=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','node k-'+kind);g.setAttribute('tabindex','0');g.setAttribute('role','button');const w=nw(k);
-    g.innerHTML=`<rect x="${x-w/2}" y="${y-NH/2}" width="${w}" height="${NH}" rx="14"/><text x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`;cm.appendChild(g);
-    const act=()=>{$$('#cmap .node').forEach(n=>n.classList.toggle('on',n===g));$$('#cmap .edge').forEach(e=>e.classList.toggle('on',e.dataset.a===k||e.dataset.b===k))};g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});if(k==='ph')act()})}
-drawCM();
-drawCM();
-
-});
-/* REPEAT */
-part('REPEAT',()=>{
-const today=new Date();const df=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
-$('#tl').innerHTML=[[0,'Сегодня','Урок + мини-тест','1'],[3,'День 3','Назови 3 явления вокруг себя','3'],[7,'Неделя','Игра «Найди явления» (новая сцена)','7'],[30,'Месяц','Смешанный квиз раздела 1','30']].map(([d,t,s,l],i)=>{const dt=new Date(today);dt.setDate(dt.getDate()+d);return `<div class="tl ${i===0?'now':''}"><div class="dot">${l}</div><b>${t} · ${df(dt)}</b><span>${s}</span></div>`}).join('');
 });
 /* PROJECT: report builder → PDF */
 part('PROJECT builder',()=>{

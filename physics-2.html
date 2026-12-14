@@ -1306,32 +1306,11 @@ main #history{margin:70px calc(50% - 50vw) 0;height:155vh;padding:0}
       <div><div class="lab">ОПЫТ ПОКАЗАЛ</div><p style="margin-top:6px"><b>B, длина верёвок.</b> Период качелей и маятника зависит от длины нити. От массы того, кто качается, он не зависит, а от размаха почти не зависит, пока размах небольшой.</p></div></div>
     <p class="note" id="cmpNote">Ошибиться в предсказании нормально: так работают и настоящие учёные.</p>
   </div>
-  <div class="grid2 mt">
-    <div class="card stack">
-      <h3>Журнал исследователя</h3>
-      <div class="prompts" id="metaQ"><button>Я раньше думал, что…, а теперь знаю…</button><button>Самым трудным в опыте было…</button><button>Я бы хотел проверить, …</button><button>Честный опыт — это…</button></div>
-      <textarea id="journal" placeholder="2–3 предложения своими словами…"></textarea>
-      <div class="row"><button class="btn" id="jSave">Сохранить</button></div>
-      <p class="small" id="jOut"></p>
-    </div>
-    <div class="card stack">
-      <h3>Самооценка по критериям урока</h3>
-      <div class="scale" id="selfScale">
-        <span>Называю 4 этапа научного метода</span><div class="btns" data-k="0"></div>
-        <span>Отличаю наблюдение от эксперимента</span><div class="btns" data-k="1"></div>
-        <span>Записываю гипотезу «Если…, то…»</span><div class="btns" data-k="2"></div>
-        <span>Провожу честный опыт: меняю одно</span><div class="btns" data-k="3"></div>
-      </div>
-      <p class="small muted" id="selfOut">1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.</p>
-    </div>
-  </div>
 </section>
 
 <!-- ========== REPEAT ========== -->
 <section class="stagesec" id="repeat" data-st="repeat">
-  <div class="sec-head"><span class="sec-tag">ПОВТОР</span><h2>Закрепляем и идём дальше</h2><p class="sec-sub">Интервальное повторение · бейдж · мини-проект «Мой маятник»</p></div>
-  <div class="fx"><span>Formula · REPEAT: День 1 → День 3 → Неделя → Месяц</span></div>
-  <div class="card stack"><h3>Твой график повторений</h3><div class="timeline" id="tl"></div></div>
+  <div class="sec-head"><span class="sec-tag">ПОВТОР</span><h2>Закрепляем и идём дальше</h2><p class="sec-sub">Бейдж · мини-проект «Мой маятник»</p></div>
   <div class="card stack mt">
     <div class="badge locked" id="badge">
       <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 4 74 20v28c0 16-14 26-32 32C24 74 10 64 10 48V20z" fill="var(--amber)"/><path d="M42 12 66 24v23c0 12-10 20-24 25C28 67 18 59 18 47V24z" fill="var(--ink)"/><path d="M34 26 h16 M38 26 v14 l-10 18 a3 3 0 0 0 3 4 h22 a3 3 0 0 0 3 -4 l-10 -18 v-14" fill="none" stroke="var(--amber)" stroke-width="3.5" stroke-linejoin="round"/></svg>
@@ -1389,6 +1368,25 @@ main #history{margin:70px calc(50% - 50vw) 0;height:155vh;padding:0}
   </div>
   </details>
 
+  <div class="grid2 mt">
+    <div class="card stack">
+      <h3>Журнал исследователя</h3>
+      <div class="prompts" id="metaQ"><button>Я раньше думал, что…, а теперь знаю…</button><button>Самым трудным в опыте было…</button><button>Я бы хотел проверить, …</button><button>Честный опыт — это…</button></div>
+      <textarea id="journal" placeholder="2–3 предложения своими словами…"></textarea>
+      <div class="row"><button class="btn" id="jSave">Сохранить</button></div>
+      <p class="small" id="jOut"></p>
+    </div>
+    <div class="card stack">
+      <h3>Самооценка по критериям урока</h3>
+      <div class="scale" id="selfScale">
+        <span>Называю 4 этапа научного метода</span><div class="btns" data-k="0"></div>
+        <span>Отличаю наблюдение от эксперимента</span><div class="btns" data-k="1"></div>
+        <span>Записываю гипотезу «Если…, то…»</span><div class="btns" data-k="2"></div>
+        <span>Провожу честный опыт: меняю одно</span><div class="btns" data-k="3"></div>
+      </div>
+      <p class="small muted" id="selfOut">1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ========== METHOD ========== -->
@@ -2551,12 +2549,6 @@ function paintSelf(){$$('#selfScale .btns').forEach(box=>{const k=+box.dataset.k
   const low=selfV.map((v,i)=>[v,i]).filter(([v])=>v&&v<3).map(([,i])=>['этапы научного метода','наблюдение или эксперимент','гипотеза «Если…, то…»','честный опыт'][i]);
   $('#selfOut').textContent=low.length?'Первым на повторение: '+low.join(', ')+'.':'1 — пока нет · 4 — уверенно. Отметь свои ответы, чтобы увидеть темы для повторения.'}
 paintSelf();
-});
-/* REPEAT */
-part('REPEAT',()=>{
-const today=new Date();const df=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
-$('#tl').innerHTML=[[0,'Сегодня','Урок + лаборатория + тест','1'],[3,'День 3','Объясни разницу между наблюдением и опытом','3'],[7,'Неделя','«Собери путь учёного» (новая история)','7'],[30,'Месяц','Смешанный квиз раздела 1','30']].map(([d,t,s,l],i)=>{const dt=new Date(today);dt.setDate(dt.getDate()+d);return `<div class="tl ${i===0?'now':''}"><div class="dot">${l}</div><b>${t} · ${df(dt)}</b><span>${s}</span></div>`}).join('');
-
 });
 /* FINISH: complete the lesson without the optional project */
 part('finish',()=>{
