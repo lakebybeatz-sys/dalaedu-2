@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ru" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.eduPlan{background:white;color:#212032;padding:18px;border:1px solid var(--line);border-radius:16px;margin:16px 0}.eduPlan summary,.caseAnswer summary{cursor:pointer;font-weight:700}.caseAnswer{margin:18px 0;padding:14px;background:white;color:#282437;border-radius:12px}#hook .caseAnswer p{color:#282437!important}.eduPlan p,.caseAnswer p{margin:10px 0;line-height:1.55}</style></head><body>
 <title data-page>Точность измерений · Dala EDU</title>
 
 
@@ -1148,12 +1148,7 @@ body .btn.amber,body .btn.primary,body .thn{background:#ffcf11;color:#201f19;bor
     </div>
     <div class="card stack">
       <div class="fx"><span>«Зачем мне это?»</span></div>
-      <h3>Зачем тебе точность измерений</h3>
-      <ul class="can">
-        <li>Понимать, когда числу можно верить: на весах в магазине, на градуснике, в результатах соревнований.</li>
-        <li>Правильно снимать показания с любого прибора: линейки, мензурки, термометра, спидометра.</li>
-        <li>Измерять то, что меньше деления линейки: толщину листа, волоса, монеты.</li>
-      </ul>
+      <h3>Челлендж с линейкой</h3><p>Десять одинаковых бусин вплотную заняли 43 мм. Можно ли узнать диаметр одной точнее, чем по одной бусине?</p><form class="caseCalc" onsubmit="event.preventDefault();this.querySelector('output').textContent=Number(this.querySelector('input').value.replace(',','.'))===4.3?'Верно!':'Раздели длину ряда на число бусин.'"><label>Ответ в мм <input inputmode="decimal" required style="width:6em;background:white;color:#222;border-radius:10px;padding:8px"></label> <button class="btn">Проверить</button><output style="display:block;color:white"></output></form><details class="caseAnswer"><summary>Проверить себя</summary><p>43 мм ÷ 10 = 4,3 мм. Погрешность отсчёта длины ряда при делении тоже уменьшается в десять раз.</p></details>
 
     </div>
   </div>
@@ -1164,7 +1159,9 @@ body .btn.amber,body .btn.primary,body .thn{background:#ffcf11;color:#201f19;bor
   <div class="sec-head"><span class="sec-tag">ТЕОРИЯ</span><h2>Насколько можно верить числу</h2><p class="sec-sub">1–7 мин · ошибки измерений, цена деления, погрешность, метод рядов, стандартный вид</p></div>
   <div class="fx"><span>Formula · CHUNK</span><span>Одна идея на блок · dual coding</span><span>5E · Explain</span></div>
 
-<div class="goal">После урока ты сможешь найти цену деления, записать результат с погрешностью и измерить толщину одного листа обычной линейкой.</div>  <!-- THEORY 1 -->
+<details class="eduPlan"><summary>Карта урока · 7.1.3.1 · 7.1.3.2</summary>
+ <p><b>Цель обучения</b> Записать измерение с погрешностью и определить размер малого тела методом рядов.</p><p><b>Критерии успеха</b> Нахожу цену деления и делю длину ряда на число одинаковых деталей.</p>
+ <p><b>Языковая цель</b> Объясняю решение своими словами, используя термины «шкала», «цена деления», «погрешность».</p></details><div class="goal">После урока ты сможешь найти цену деления, записать результат с погрешностью и измерить толщину одного листа обычной линейкой.</div>  <!-- THEORY 1 -->
   <div class="stack mt">
     <h3 class="th"><span class="thn">1</span>Абсолютно точных измерений не бывает</h3>
     <div class="prose">
@@ -1309,6 +1306,24 @@ body .btn.amber,body .btn.primary,body .thn{background:#ffcf11;color:#201f19;bor
     </div>
   </div>
 
+  <!-- ЕСЕП ШЫҒАРУ · решение задач -->
+  <div class="game mt" id="esep">
+    <div class="game-head"><h3>Есеп шығару · Решаем задачи</h3><span class="small muted">Как на СОР и СОЧ: Дано → СИ → Формула → Решение → Ответ</span></div>
+    <div class="game-body">
+      <p class="es-lead">На СОР часто дают рисунок шкалы. Здесь учимся находить цену деления, снимать показание, писать погрешность и мерить маленькое методом рядов.</p>
+      <h4 class="es-h">1. Разбираем пример <small>открывай шаги по очереди</small></h4>
+      <div class="es-box" data-es="example" data-gen="Пример — в данных блока «Есеп шығару» (esepData)"></div>
+      <h4 class="es-h">2. Реши сам <small>число + единица; подсказки открываются по шагам</small></h4>
+      <div class="es-legend"><span><span class="es-lvl A">A</span> базовый</span><span><span class="es-lvl B">B</span> средний</span><span><span class="es-lvl C">C</span> повышенный, несколько шагов</span></div>
+      <div class="hud"><span>Решено: <b data-es="prog">0 из 7</b></span></div>
+      <div class="gbar"><i data-es="bar" style="width:0%"></i></div>
+      <div class="es-tasks" data-es="tasks" data-gen="Задачи — в данных блока «Есеп шығару» (esepData)"></div>
+      <h4 class="es-h">3. Жаттығу · задачи на дом</h4>
+      <p class="small muted" style="margin:0">Реши в тетради в формате «Дано → СИ → Решение → Ответ». Расчётные ответы можно сверить: поле подскажет, если что-то не сходится, но готовый ответ не покажет.</p>
+      <ol class="es-home" data-es="home" data-gen="Домашние задачи — в данных блока «Есеп шығару» (esepData)"></ol>
+    </div>
+  </div>
+
   <div class="card mt" id="quiz">
     <div class="fx"><span>Мгновенная обратная связь</span><span>Блум: узнавание → понимание → применение → анализ</span><span>5E · Evaluate</span></div>
     <div class="row" style="justify-content:space-between"><h3>Мини-тест на мастерство</h3><span class="small muted">Порог освоения 80%</span></div>
@@ -1381,15 +1396,15 @@ body .btn.amber,body .btn.primary,body .thn{background:#ffcf11;color:#201f19;bor
   </details>
   <div class="grid2 mt">
     <div class="card stack">
-      <h3>Журнал исследователя</h3>
-      <div class="prompts" id="metaQ"><button>Цена деления — это…</button><button>Раньше я не знал, что…</button><button>Сложнее всего было…</button><button>Дома я измерю методом рядов…</button></div>
+      <h3>Отчёт о точности</h3>
+      <div class="prompts" id="metaQ"><button style="flex:1 1 43%;text-align:left">Цена деления…</button><button style="flex:1 1 43%;text-align:left">Длина ряда…</button><button style="flex:1 1 43%;text-align:left">Число деталей…</button><button style="flex:1 1 43%;text-align:left">Ограничение метода…</button></div>
       <textarea id="journal" placeholder="2–3 предложения своими словами…"></textarea>
       <div class="row"><button class="btn" id="jSave">Сохранить</button></div>
       <p class="small" id="jOut"></p>
     </div>
     <div class="card stack">
-      <h3>Самооценка по критериям урока</h3>
-      <div class="scale" id="selfScale">
+      <h3>Могу ли я обосновать точность?</h3>
+      <div class="scale" id="selfScale" style="grid-template-columns:1fr;gap:12px">
         <span>Нахожу цену деления любой шкалы</span><div class="btns" data-k="0"></div>
         <span>Записываю результат в виде a ± Δa</span><div class="btns" data-k="1"></div>
         <span>Знаю 3 способа измерить точнее</span><div class="btns" data-k="2"></div>
@@ -2229,6 +2244,7 @@ let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.
 let xp=store.get('xp',0);$('#xpv').textContent=xp;
 const awarded=new Set(store.get('awarded',[]));
 function award(k,n,why){if(awarded.has(k))return;awarded.add(k);xp+=n;$('#xpv').textContent=xp;store.set('xp',xp);store.set('awarded',[...awarded]);toast('+'+n+' XP · '+why);renderBoard()}
+window.__esepBridge={award:award,store:store};
 const done=new Set(store.get('stages',[]));
 function markStage(s){if(done.has(s))return;done.add(s);store.set('stages',[...done]);paintStages()}
 function paintStages(){$$('.stage').forEach(a=>a.classList.toggle('done',done.has(a.dataset.st)))}
@@ -2699,4 +2715,228 @@ new MutationObserver(rethemes).observe(document.documentElement,{attributes:true
 })();
 </script>
 
+<style data-page id="esepStyle">/* ===== Есеп шығару · решение задач ===== */
+#esep .game-body{gap:18px}
+#esep .es-lead{margin:0;max-width:70ch}
+#esep .es-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.875rem;color:var(--ink-2)}
+#esep .es-legend span{display:inline-flex;align-items:center;gap:6px}
+#esep .es-h{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:1.05rem;font-weight:650}
+#esep .es-h small{font-weight:400;color:var(--ink-2);font-size:.85rem}
+#esep .es-lvl{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;font-family:var(--f-mono);font-weight:700;font-size:.85rem;flex:none}
+#esep .es-lvl.A{background:var(--good-soft);color:var(--good)}
+#esep .es-lvl.B{background:var(--amber-soft);color:var(--amber-ink)}
+#esep .es-lvl.C{background:var(--violet-soft);color:var(--violet)}
+#esep .es-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface-2);display:grid;gap:12px;min-width:0}
+#esep .es-q{margin:0;font-size:1rem;line-height:1.5}
+#esep .es-q b{font-weight:650}
+#esep .es-fig{margin:0;display:flex;justify-content:center}
+#esep .es-fig svg{width:100%;max-width:400px;height:auto;display:block;overflow:visible}
+#esep .es-fig text{fill:var(--ink-2);font:13px var(--f-mono,monospace)}
+#esep .es-fig .t-ink{fill:var(--ink);font-weight:600}
+#esep .es-fig .grid{stroke:var(--line);stroke-width:1}
+#esep .es-fig .ax{stroke:var(--ink-2);stroke-width:1.6;fill:none}
+#esep .es-fig .s1{stroke:var(--cyan);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#esep .es-fig .s2{stroke:var(--amber);stroke-width:3;stroke-dasharray:9 5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#esep .es-fig .s3{stroke:var(--violet);stroke-width:3;stroke-dasharray:2 6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#esep .es-fig .dash{stroke-dasharray:6 5}
+#esep .es-fig .d1{fill:var(--cyan)}#esep .es-fig .d2{fill:var(--amber)}#esep .es-fig .d3{fill:var(--violet)}
+#esep .es-fig .liq{fill:var(--cyan-soft);stroke:var(--cyan);stroke-width:1.5}
+#esep .es-fig .glass{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.6}
+#esep .es-fig .tick{stroke:var(--ink-2);stroke-width:1.2}
+/* worked example */
+#esep .es-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#esep .es-step{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+#esep .es-step>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;font-weight:600}
+#esep .es-step>button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#esep .es-step>button b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-family:var(--f-mono);font-size:.8rem;flex:none}
+#esep .es-step>button .es-more{margin-left:auto;font-weight:400;font-size:.85rem;color:var(--ink-2)}
+#esep .es-step.open>button b{background:var(--ink);color:var(--bg)}
+#esep .es-step.lock>button{cursor:not-allowed;opacity:.5}
+#esep .es-step .es-sb{padding:0 14px 13px 50px;display:grid;gap:6px}
+#esep .es-line{font-family:var(--f-mono);font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+#esep .es-why{font-size:.9rem;color:var(--ink-2);margin:2px 0 0}
+#esep .es-why::before{content:'Почему так: ';font-weight:600;color:var(--ink)}
+/* notebook */
+#esep .es-nb{border:1px solid var(--line);border-radius:12px;background:var(--surface);background-image:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--cyan) 14%,transparent) 27px 28px);padding:10px 14px 14px;display:grid;gap:10px}
+#esep .es-nb-t{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+#esep .es-nb-g{display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto) minmax(0,1fr);gap:0}
+#esep .es-nb-g>div{padding:2px 14px 2px 0;font-family:var(--f-mono);font-size:.92rem;line-height:28px;min-width:0;overflow-wrap:anywhere}
+#esep .es-nb-g>div+div{border-left:2px solid var(--ink-2);padding-left:12px}
+#esep .es-nb-g u{text-decoration:none;font-weight:700;font-family:inherit}
+#esep .es-nb-find{border-top:2px solid var(--ink-2);margin-top:4px}
+#esep .es-nb-ans{font-family:var(--f-mono);font-weight:700}
+@media (max-width:620px){
+ #esep .es-nb-g{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+ #esep .es-nb-g>div:nth-child(3){grid-column:1/-1;border-left:none;padding-left:0;border-top:2px solid var(--ink-2);margin-top:6px}
+ #esep .es-step .es-sb{padding-left:14px}
+}
+/* tasks */
+#esep .es-tasks{display:grid;gap:12px}
+#esep .es-task.done{border-color:var(--good)}
+#esep .es-thead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#esep .es-thead .es-st{margin-left:auto;font-size:.85rem;color:var(--ink-2)}
+#esep .es-task.done .es-st{color:var(--good);font-weight:600}
+#esep .es-ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#esep .es-ans input,#esep .es-ans select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;box-sizing:border-box}
+#esep .es-ans input{width:8.5em;font-family:var(--f-mono)}
+#esep .es-ans select{max-width:100%}
+#esep .es-ans .es-unit-fixed{font-family:var(--f-mono);padding:0 4px}
+#esep .es-ans input:focus,#esep .es-ans select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+#esep .es-ans .btn{min-height:44px}
+#esep .es-hints{margin:0;padding-left:22px;display:grid;gap:4px;font-size:.95rem}
+#esep .es-hints:empty{display:none}
+#esep .es-tools{display:flex;gap:8px;flex-wrap:wrap}
+#esep .es-tools .btn{font-size:.9rem;padding:7px 12px}
+#esep .es-sol{border-left:3px solid var(--good);background:var(--surface);border-radius:0 10px 10px 0;padding:8px 12px;display:grid;gap:2px}
+#esep .es-sol b{font-size:.85rem}
+#esep .es-opts{display:grid;gap:8px}
+#esep .es-opts button{all:unset;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px;line-height:1.4}
+#esep .es-opts button:hover{border-color:var(--cyan)}
+#esep .es-opts button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#esep .es-opts button.no{border-color:var(--bad);background:var(--bad-soft);cursor:default}
+#esep .es-opts button.yes{border-color:var(--good);background:var(--good-soft);cursor:default;font-weight:600}
+#esep .es-opts button[disabled]{cursor:default}
+/* homework */
+#esep .es-home{margin:0;padding-left:22px;display:grid;gap:14px}
+#esep .es-home li{padding-left:4px}
+#esep .es-home .es-ans{margin-top:8px}
+#esep .es-home .note{margin-top:8px}
+#esep .es-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+</style>
+<script type="application/json" id="esepData" data-page>{"example": {"q": "Найди цену деления мензурки и запиши объём жидкости с погрешностью.", "steps": [{"k": "Дано", "lines": ["м = 40 мл, б = 60 мл", "n = 5 делений", "уровень: на 3 деления выше 40 мл", "<b>Найти:<\/b> ЦД — ?, V — ?"], "why": "Берём два соседних подписанных числа и считаем промежутки между ними, а не штрихи."}, {"k": "СИ", "lines": ["Все величины уже в нужных единицах, переводить не нужно."], "why": "Оставляем миллилитры, как на шкале. В СИ объём измеряют в м³, но для мензурки удобнее мл."}, {"k": "Формула", "lines": ["ЦД = (б − м) : n", "V = 40 мл + 3 · ЦД", "Δ = ЦД : 2"], "why": "Три формулы урока: цена деления, показание и погрешность (половина цены деления)."}, {"k": "Решение", "lines": ["ЦД = (60 мл − 40 мл) : 5 = 4 мл", "V = 40 мл + 3 · 4 мл = 52 мл", "Δ = 4 мл : 2 = 2 мл"], "why": null}, {"k": "Ответ", "lines": ["<b>V = (52 ± 2) мл<\/b>"], "why": "Запись (52 ± 2) мл значит: настоящий объём где-то от 50 до 54 мл."}], "note": {"dano": ["м = 40 мл, б = 60 мл", "n = 5 делений", "уровень: на 3 деления выше 40 мл"], "find": "ЦД — ?, V — ?", "si": [], "sol": ["ЦД = (б − м) : n", "V = 40 мл + 3 · ЦД", "Δ = ЦД : 2", "ЦД = (60 мл − 40 мл) : 5 = 4 мл", "V = 40 мл + 3 · 4 мл = 52 мл", "Δ = 4 мл : 2 = 2 мл"], "ans": "V = (52 ± 2) мл"}, "fig": "<svg viewBox=\"0 0 220 270\" style=\"max-width:220px\" role=\"img\" aria-label=\"Мензурка со шкалой в мл\"><path class=\"glass\" d=\"M92 14 V248 Q92 256 100 256 H152 Q160 256 160 248 V14\"/><rect class=\"liq\" x=\"94\" y=\"134.6\" width=\"64\" height=\"119.4\" rx=\"5\"/><line class=\"tick\" x1=\"92\" y1=\"248.0\" x2=\"118\" y2=\"248.0\"/><line class=\"tick\" x1=\"92\" y1=\"239.3\" x2=\"106\" y2=\"239.3\"/><line class=\"tick\" x1=\"92\" y1=\"230.6\" x2=\"106\" y2=\"230.6\"/><line class=\"tick\" x1=\"92\" y1=\"221.8\" x2=\"106\" y2=\"221.8\"/><line class=\"tick\" x1=\"92\" y1=\"213.1\" x2=\"106\" y2=\"213.1\"/><line class=\"tick\" x1=\"92\" y1=\"204.4\" x2=\"118\" y2=\"204.4\"/><text class=\"t-ink\" x=\"84\" y=\"208.4\" text-anchor=\"end\">20<\/text><line class=\"tick\" x1=\"92\" y1=\"195.7\" x2=\"106\" y2=\"195.7\"/><line class=\"tick\" x1=\"92\" y1=\"187.0\" x2=\"106\" y2=\"187.0\"/><line class=\"tick\" x1=\"92\" y1=\"178.2\" x2=\"106\" y2=\"178.2\"/><line class=\"tick\" x1=\"92\" y1=\"169.5\" x2=\"106\" y2=\"169.5\"/><line class=\"tick\" x1=\"92\" y1=\"160.8\" x2=\"118\" y2=\"160.8\"/><text class=\"t-ink\" x=\"84\" y=\"164.8\" text-anchor=\"end\">40<\/text><line class=\"tick\" x1=\"92\" y1=\"152.1\" x2=\"106\" y2=\"152.1\"/><line class=\"tick\" x1=\"92\" y1=\"143.4\" x2=\"106\" y2=\"143.4\"/><line class=\"tick\" x1=\"92\" y1=\"134.6\" x2=\"106\" y2=\"134.6\"/><line class=\"tick\" x1=\"92\" y1=\"125.9\" x2=\"106\" y2=\"125.9\"/><line class=\"tick\" x1=\"92\" y1=\"117.2\" x2=\"118\" y2=\"117.2\"/><text class=\"t-ink\" x=\"84\" y=\"121.2\" text-anchor=\"end\">60<\/text><line class=\"tick\" x1=\"92\" y1=\"108.5\" x2=\"106\" y2=\"108.5\"/><line class=\"tick\" x1=\"92\" y1=\"99.8\" x2=\"106\" y2=\"99.8\"/><line class=\"tick\" x1=\"92\" y1=\"91.0\" x2=\"106\" y2=\"91.0\"/><line class=\"tick\" x1=\"92\" y1=\"82.3\" x2=\"106\" y2=\"82.3\"/><line class=\"tick\" x1=\"92\" y1=\"73.6\" x2=\"118\" y2=\"73.6\"/><text class=\"t-ink\" x=\"84\" y=\"77.6\" text-anchor=\"end\">80<\/text><line class=\"tick\" x1=\"92\" y1=\"64.9\" x2=\"106\" y2=\"64.9\"/><line class=\"tick\" x1=\"92\" y1=\"56.2\" x2=\"106\" y2=\"56.2\"/><line class=\"tick\" x1=\"92\" y1=\"47.4\" x2=\"106\" y2=\"47.4\"/><line class=\"tick\" x1=\"92\" y1=\"38.7\" x2=\"106\" y2=\"38.7\"/><line class=\"tick\" x1=\"92\" y1=\"30.0\" x2=\"118\" y2=\"30.0\"/><text class=\"t-ink\" x=\"84\" y=\"34.0\" text-anchor=\"end\">100<\/text><text x=\"170\" y=\"26\">мл<\/text><\/svg>"}, "tasks": [{"id": "4a", "lvl": "A", "type": "num", "q": "На термометре между отметками 20 °C и 30 °C — 5 делений. Найди цену деления.", "ans": [{"v": 2, "u": "°C"}], "units": ["°C", "мл", "см"], "hints": ["Выпиши: м = 20 °C, б = 30 °C, n = 5.", "ЦД = (б − м) : n.", "Подставь: (30 − 20) : 5."], "sol": ["ЦД = (30 °C − 20 °C) : 5 = 2 °C"], "traps": [{"v": 0.5, "msg": "Перевёрнуто: разность чисел делят на число делений."}, {"v": 10, "msg": "Ты нашёл разность чисел, но не разделил на число делений."}, {"v": 1.667, "msg": "Считай промежутки, а не штрихи: делений 5, а не 6.", "tol": 0.01}]}, {"id": "4b", "lvl": "A", "type": "num", "q": "Цена деления линейки 1 мм. Оцени погрешность одного отсчёта по принятому в этом уроке правилу половины цены деления.", "ans": [{"v": 0.5, "u": "мм"}], "units": ["мм", "см", "м"], "hints": ["Погрешность прибора связана с ценой деления.", "Договорились: погрешность равна половине цены деления.", "Δ = ЦД : 2 = 1 мм : 2."], "sol": ["Δ = ЦД : 2 = 1 мм : 2 = 0,5 мм"], "traps": [{"v": 1, "msg": "Это цена деления. Погрешность — её половина."}, {"v": 2, "msg": "Погрешность — половина цены деления: делим на 2, а не умножаем."}]}, {"id": "4c", "lvl": "B", "type": "num", "q": "Стопка из 200 листов имеет толщину 2 см. Найди толщину одного листа в миллиметрах.", "ans": [{"v": 0.1, "u": "мм"}], "units": ["мм", "см", "м"], "hints": ["Это метод рядов: толщину стопки делят на число листов.", "Переведи 2 см в миллиметры: 1 см = 10 мм.", "Подставь: 20 мм : 200."], "sol": ["2 см = 20 мм", "d = 20 мм : 200 = 0,1 мм"], "traps": [{"v": 0.01, "msg": "Верно в сантиметрах, но спросили миллиметры: 0,01 см = 0,1 мм.", "u": "см"}, {"v": 0.01, "msg": "Ты разделил сантиметры, а подписал миллиметрами. Сначала 2 см = 20 мм.", "u": "мм"}, {"v": 400, "msg": "Ты умножил. В методе рядов толщину стопки делят на число листов."}]}, {"id": "4d", "lvl": "B", "type": "mc", "q": "Толщина человеческого волоса 0,00008 м. Как записать её в стандартном виде?", "opts": [{"t": "8 · 10⁻⁵ м", "ok": true, "why": "Переносим запятую на 5 знаков вправо, до первой ненулевой цифры. Получаем 8 · 10⁻⁵ м."}, {"t": "8 · 10⁵ м", "ok": false, "why": "Потерян минус в показателе. 8 · 10⁵ м = 800 000 м — это 800 км, а не волос."}, {"t": "8 · 10⁻⁴ м", "ok": false, "why": "Пересчитай знаки: до восьмёрки запятая переносится на 5 знаков, а не на 4."}, {"t": "0,8 · 10⁻⁴ м", "ok": false, "why": "Число равно правильному, но это не стандартный вид: первый множитель должен быть от 1 до 10 (1 ≤ a < 10)."}]}, {"id": "4e", "lvl": "C", "type": "num", "q": "По рисунку найди объём жидкости в мензурке.", "ans": [{"v": 85, "u": "мл"}], "units": ["мл", "л", "см"], "hints": ["Найди два соседних подписанных числа и число делений между ними.", "ЦД = (100 − 50) : 10.", "Уровень на 7 делений выше 50 мл: прибавь 7 цен деления."], "sol": ["ЦД = (100 мл − 50 мл) : 10 = 5 мл", "V = 50 мл + 7 · 5 мл = 85 мл"], "traps": [{"v": 57, "msg": "Одно деление здесь — не 1 мл. Сначала найди цену деления."}, {"v": 120, "msg": "Цена деления (100 − 50) : 10 = 5 мл, а не 10 мл."}, {"v": 80, "msg": "Пересчитай деления над отметкой 50: их 7."}, {"v": 90, "msg": "Пересчитай деления над отметкой 50: их 7."}], "fig": "<svg viewBox=\"0 0 220 270\" style=\"max-width:220px\" role=\"img\" aria-label=\"Мензурка со шкалой в мл\"><path class=\"glass\" d=\"M92 14 V248 Q92 256 100 256 H152 Q160 256 160 248 V14\"/><rect class=\"liq\" x=\"94\" y=\"62.7\" width=\"64\" height=\"191.3\" rx=\"5\"/><line class=\"tick\" x1=\"92\" y1=\"248.0\" x2=\"118\" y2=\"248.0\"/><line class=\"tick\" x1=\"92\" y1=\"237.1\" x2=\"106\" y2=\"237.1\"/><line class=\"tick\" x1=\"92\" y1=\"226.2\" x2=\"106\" y2=\"226.2\"/><line class=\"tick\" x1=\"92\" y1=\"215.3\" x2=\"106\" y2=\"215.3\"/><line class=\"tick\" x1=\"92\" y1=\"204.4\" x2=\"106\" y2=\"204.4\"/><line class=\"tick\" x1=\"92\" y1=\"193.5\" x2=\"106\" y2=\"193.5\"/><line class=\"tick\" x1=\"92\" y1=\"182.6\" x2=\"106\" y2=\"182.6\"/><line class=\"tick\" x1=\"92\" y1=\"171.7\" x2=\"106\" y2=\"171.7\"/><line class=\"tick\" x1=\"92\" y1=\"160.8\" x2=\"106\" y2=\"160.8\"/><line class=\"tick\" x1=\"92\" y1=\"149.9\" x2=\"106\" y2=\"149.9\"/><line class=\"tick\" x1=\"92\" y1=\"139.0\" x2=\"118\" y2=\"139.0\"/><text class=\"t-ink\" x=\"84\" y=\"143.0\" text-anchor=\"end\">50<\/text><line class=\"tick\" x1=\"92\" y1=\"128.1\" x2=\"106\" y2=\"128.1\"/><line class=\"tick\" x1=\"92\" y1=\"117.2\" x2=\"106\" y2=\"117.2\"/><line class=\"tick\" x1=\"92\" y1=\"106.3\" x2=\"106\" y2=\"106.3\"/><line class=\"tick\" x1=\"92\" y1=\"95.4\" x2=\"106\" y2=\"95.4\"/><line class=\"tick\" x1=\"92\" y1=\"84.5\" x2=\"106\" y2=\"84.5\"/><line class=\"tick\" x1=\"92\" y1=\"73.6\" x2=\"106\" y2=\"73.6\"/><line class=\"tick\" x1=\"92\" y1=\"62.7\" x2=\"106\" y2=\"62.7\"/><line class=\"tick\" x1=\"92\" y1=\"51.8\" x2=\"106\" y2=\"51.8\"/><line class=\"tick\" x1=\"92\" y1=\"40.9\" x2=\"106\" y2=\"40.9\"/><line class=\"tick\" x1=\"92\" y1=\"30.0\" x2=\"118\" y2=\"30.0\"/><text class=\"t-ink\" x=\"84\" y=\"34.0\" text-anchor=\"end\">100<\/text><text x=\"170\" y=\"26\">мл<\/text><\/svg>"}, {"id": "4f", "lvl": "C", "type": "num", "q": "Арман выложил в ряд 25 бусин. Длина ряда 15 см. Найди диаметр одной бусины в миллиметрах.", "ans": [{"v": 6, "u": "мм"}], "units": ["мм", "см", "м"], "hints": ["Метод рядов: длину ряда делят на число бусин.", "Переведи 15 см в миллиметры.", "Подставь: 150 мм : 25."], "sol": ["15 см = 150 мм", "d = 150 мм : 25 = 6 мм"], "traps": [{"v": 0.6, "msg": "Верно в сантиметрах, но спросили миллиметры: 0,6 см = 6 мм.", "u": "см"}, {"v": 0.6, "msg": "Ты разделил сантиметры и подписал миллиметрами. Сначала 15 см = 150 мм.", "u": "мм"}, {"v": 375, "msg": "Ты умножил. Диаметр одной бусины меньше длины всего ряда: делим."}]}, {"id": "4g", "lvl": "C", "type": "mc", "q": "Ряд из 25 одинаковых бусин измерен с погрешностью 0,5 мм. Какую погрешность это даёт для диаметра одной бусины?", "opts": [{"t": "0,02 мм", "ok": true, "why": "При делении на 25 погрешность тоже уменьшается в 25 раз: 0,5 мм : 25 = 0,02 мм. В этом сила метода рядов."}, {"t": "0,5 мм", "ok": false, "why": "Это погрешность всего ряда. В методе рядов она делится на число бусин."}, {"t": "12,5 мм", "ok": false, "why": "Погрешность делят на число бусин, а не умножают."}]}], "home": [{"q": "Метод рядов дома: измерь линейкой толщину 100 листов учебника (без обложки) и найди толщину одного листа. Запиши результат с погрешностью.", "tag": "опыт"}, {"q": "Найди на кухне мерный стакан или шприц. Определи цену деления шкалы и погрешность. Запиши в тетради: ЦД = (б − м) : n.", "tag": "измерение"}, {"q": "Стопка из 25 одинаковых монет имеет высоту 4,5 см. Найди толщину одной монеты в миллиметрах.", "tag": "расчёт", "check": {"ans": [{"v": 1.8, "u": "мм"}], "units": ["мм", "см"], "traps": [{"v": 0.18, "msg": "Переведи 4,5 см в миллиметры: 45 мм.", "u": "мм"}, {"v": 0.18, "msg": "Верно в сантиметрах. А спросили миллиметры.", "u": "см"}, {"v": 112.5, "msg": "Нужно разделить, а не умножить."}]}}]}</script>
+<script data-page id="esepScript">/* Есеп шығару · общий движок блока задач (одинаковый во всех уроках, данные — в #esepData) */
+(function(){
+'use strict';
+var root=document.getElementById('esep');if(!root)return;
+var D;try{D=JSON.parse(document.getElementById('esepData').textContent)}catch(e){return}
+function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
+var BR=window.__esepBridge||{};/* award и store урока, их пробрасывает lessonScript */
+function sget(k,d){try{return BR.store?BR.store.get(k,d):d}catch(e){return d}}
+function sset(k,v){try{if(BR.store)BR.store.set(k,v)}catch(e){}}
+function give(k,n,why){try{if(BR.award)BR.award(k,n,why)}catch(e){}}
+function parse(s){s=String(s).replace(/\s| /g,'').replace(/[−–]/g,'-').replace(',','.');if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function near(a,b,tol){if(tol==null)tol=Math.max(Math.abs(b)*0.01,1e-9);return Math.abs(a-b)<=tol+1e-12}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var state=sget('esep',{})||{};
+function save(){sset('esep',state)}
+var LV={A:'базовый',B:'средний',C:'повышенный: несколько шагов'};
+
+/* ---------- worked example ---------- */
+var exBox=root.querySelector('[data-es="example"]');
+function renderExample(){
+  var ex=D.example;exBox.innerHTML='';
+  exBox.appendChild(el('p','es-q','<b>Задача.</b> '+ex.q));
+  if(ex.fig)exBox.appendChild(el('figure','es-fig',ex.fig));
+  var ol=el('ol','es-steps');exBox.appendChild(ol);
+  var opened=0;
+  ex.steps.forEach(function(st,i){
+    var li=el('li','es-step'+(i?' lock':''));
+    var b=el('button',null,'<b>'+(i+1)+'</b><span>'+st.k+'</span><span class="es-more">'+(i?'':'Открыть')+'</span>');
+    b.type='button';b.setAttribute('aria-expanded','false');
+    var body=el('div','es-sb');body.hidden=true;
+    (st.lines||[]).forEach(function(l){body.appendChild(el('div','es-line',l))});
+    if(st.fig)body.appendChild(el('figure','es-fig',st.fig));
+    if(st.why)body.appendChild(el('p','es-why',st.why));
+    b.addEventListener('click',function(){
+      if(i>opened)return;
+      if(i===opened){opened++;li.classList.add('open');body.hidden=false;b.setAttribute('aria-expanded','true');b.querySelector('.es-more').textContent='';
+        var nx=ol.children[opened];if(nx){nx.classList.remove('lock');nx.querySelector('.es-more').textContent='Открыть'}
+        if(opened===ex.steps.length){nb.hidden=false;give('esep-ex',5,'Разобран пример')}
+      }else{var h=!body.hidden;body.hidden=h;li.classList.toggle('open',!h);b.setAttribute('aria-expanded',String(!h))}
+    });
+    li.appendChild(b);li.appendChild(body);ol.appendChild(li);
+  });
+  var nb=el('div','es-nb');nb.hidden=true;
+  var g=ex.note;
+  nb.innerHTML='<div class="es-nb-t">Так это выглядит в тетради</div><div class="es-nb-g"><div><u>Дано:</u><br>'+g.dano.join('<br>')+'<div class="es-nb-find">'+g.find+'</div></div><div><u>СИ:</u><br>'+(g.si.length?g.si.join('<br>'):'—')+'</div><div><u>Решение:</u><br>'+g.sol.join('<br>')+'</div></div><div class="es-nb-ans">Ответ: '+g.ans+'</div>';
+  exBox.appendChild(nb);
+}
+
+/* ---------- tasks ---------- */
+var list=root.querySelector('[data-es="tasks"]'),prog=root.querySelector('[data-es="prog"]'),bar=root.querySelector('[data-es="bar"]');
+var total=D.tasks.length;
+function upd(){var n=D.tasks.filter(function(t){return state[t.id]==='ok'}).length;prog.textContent=n+' из '+total;bar.style.width=(100*n/total)+'%';
+  if(n===total)give('esep-all',20,'Все задачи урока решены')}
+function solBlock(t){var s=el('div','es-sol','<b>Решение</b>'+t.sol.map(function(l){return '<div class="es-line">'+l+'</div>'}).join(''));return s}
+function unitCtl(units,label){
+  if(units.length===1){var sp=el('span','es-unit-fixed',units[0]);sp.dataset.u=units[0];return sp}
+  var s=el('select');s.setAttribute('aria-label',label||'Единица');
+  s.appendChild(new Option('единица…',''));units.forEach(function(u){s.appendChild(new Option(u,u))});return s}
+function readUnit(c){return c.tagName==='SELECT'?c.value:c.dataset.u}
+function judge(t,v,u){
+  var i,tr;
+  for(i=0;i<(t.traps||[]).length;i++){tr=t.traps[i];if(near(v,tr.v,tr.tol!=null?tr.tol:t.tol)&&(!tr.u||tr.u===u))return {ok:false,msg:tr.msg}}
+  var same=t.ans.filter(function(a){return a.u===u});
+  for(i=0;i<same.length;i++)if(near(v,same[i].v,same[i].tol!=null?same[i].tol:t.tol))return {ok:true};
+  if(!same.length){for(i=0;i<t.ans.length;i++)if(near(v,t.ans[i].v,t.tol))return {ok:false,msg:'Число верное, а единица — нет. Подумай, в чём измеряется эта величина'+(t.ans[0].u.indexOf(' ')>0?' и куда она направлена.':'.')}
+    return {ok:false,msg:'Проверь единицу: подходит ли «'+u+'» к величине, которую ищем?'}}
+  return {ok:false,msg:t.miss||'Пока не сходится. Открой подсказку и проверь каждый шаг.'}
+}
+function renderTask(t,idx){
+  var box=el('article','es-box es-task');box.id='es-'+t.id;
+  box.appendChild(el('div','es-thead','<span class="es-lvl '+t.lvl+'" title="Уровень '+t.lvl+': '+LV[t.lvl]+'">'+t.lvl+'</span><b>Задача '+(idx+1)+'</b><span class="es-st">'+(t.type==='mc'?'выбери ответ':'введи число и единицу')+'</span>'));
+  box.appendChild(el('p','es-q',t.q));
+  if(t.fig)box.appendChild(el('figure','es-fig',t.fig));
+  var fb=el('p','note');fb.hidden=true;fb.setAttribute('aria-live','polite');
+  function done(shown){box.classList.add('done');box.querySelector('.es-st').textContent=shown?'решение открыто':'✓ решено';
+    if(t.sol&&!box.querySelector('.es-sol'))box.appendChild(solBlock(t))}
+  if(t.type==='mc'){
+    var opts=el('div','es-opts');box.appendChild(opts);box.appendChild(fb);
+    shuffle(t.opts).forEach(function(o){var b=el('button',null,o.t);b.type='button';
+      b.addEventListener('click',function(){if(box.classList.contains('done'))return;
+        fb.hidden=false;
+        if(o.ok){b.classList.add('yes');fb.className='note good';fb.innerHTML='<b>Верно.</b> '+o.why;
+          opts.querySelectorAll('button').forEach(function(x){x.disabled=true});
+          if(state[t.id]!=='ok'){state[t.id]='ok';save();give('es-'+t.id,5,'Задача '+t.lvl)}done(false);upd()}
+        else{b.classList.add('no');b.disabled=true;fb.className='note bad';fb.innerHTML='<b>Не то.</b> '+o.why}
+      });opts.appendChild(b)});
+    if(state[t.id]==='ok'){opts.querySelectorAll('button').forEach(function(x){var o=t.opts.filter(function(p){return p.t===x.innerHTML||p.t===x.textContent})[0];x.disabled=true;if(o&&o.ok)x.classList.add('yes')});
+      var okO=t.opts.filter(function(o){return o.ok})[0];fb.hidden=false;fb.className='note good';fb.innerHTML='<b>Верно.</b> '+okO.why;done(false)}
+    return box}
+  var row=el('div','es-ans');
+  var inp=el('input');inp.type='text';inp.setAttribute('inputmode','decimal');inp.setAttribute('autocomplete','off');inp.placeholder='число';inp.setAttribute('aria-label','Ответ: число');
+  var uc=unitCtl(t.units);var go=el('button','btn primary','Проверить');go.type='button';
+  row.appendChild(inp);row.appendChild(uc);row.appendChild(go);box.appendChild(row);box.appendChild(fb);
+  var hints=el('ol','es-hints');box.appendChild(hints);
+  var tools=el('div','es-tools');var hb=el('button','btn','Подсказка · шаг 1 из '+t.hints.length);hb.type='button';
+  var sb=el('button','btn','Показать решение');sb.type='button';sb.hidden=true;tools.appendChild(hb);tools.appendChild(sb);box.appendChild(tools);
+  var nh=0,miss=0;
+  function maybeSol(){sb.hidden=!(nh>=t.hints.length&&miss>=2)}
+  hb.addEventListener('click',function(){if(nh>=t.hints.length)return;hints.appendChild(el('li',null,t.hints[nh]));nh++;
+    hb.textContent=nh<t.hints.length?'Подсказка · шаг '+(nh+1)+' из '+t.hints.length:'Все подсказки открыты';hb.disabled=nh>=t.hints.length;maybeSol()});
+  sb.addEventListener('click',function(){state[t.id]=state[t.id]||'shown';save();lock();done(true);fb.hidden=false;fb.className='note';fb.textContent='Разбери решение и попробуй похожую задачу дома. Эта задача не засчитана как решённая.';upd()});
+  function lock(){inp.disabled=true;if(uc.tagName==='SELECT')uc.disabled=true;go.disabled=true;hb.hidden=true;sb.hidden=true}
+  function check(){
+    var v=parse(inp.value),u=readUnit(uc);fb.hidden=false;
+    if(isNaN(v)){fb.className='note bad';fb.textContent='Введи число: только цифры и запятая, например 2,5.';inp.focus();return}
+    if(!u){fb.className='note bad';fb.textContent='Число есть. Теперь выбери единицу: ответ без единицы не засчитывают.';uc.focus();return}
+    var r=judge(t,v,u);
+    if(r.ok){fb.className='note good';fb.innerHTML='<b>Верно!</b> '+(t.okMsg||'');lock();
+      if(state[t.id]!=='ok'){state[t.id]='ok';save();give('es-'+t.id,t.lvl==='C'?10:5,'Задача '+t.lvl)}done(false);upd()}
+    else{miss++;fb.className='note bad';fb.innerHTML=r.msg;maybeSol()}
+  }
+  go.addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+  if(state[t.id]==='ok'||state[t.id]==='shown'){lock();done(state[t.id]==='shown');var a=t.ans[0];
+    if(state[t.id]==='ok'){inp.value=String(a.v).replace('.',',');if(uc.tagName==='SELECT')uc.value=a.u;fb.hidden=false;fb.className='note good';fb.innerHTML='<b>Решено.</b> '+(t.okMsg||'')}}
+  return box}
+function renderTasks(){list.innerHTML='';D.tasks.forEach(function(t,i){list.appendChild(renderTask(t,i))});upd()}
+
+/* ---------- homework ---------- */
+var hw=root.querySelector('[data-es="home"]');
+function renderHome(){hw.innerHTML='';D.home.forEach(function(h,i){var li=el('li');
+  li.appendChild(el('div',null,(h.tag?'<span class="es-tag">'+h.tag+'</span>':'')+h.q));
+  if(h.fig)li.appendChild(el('figure','es-fig',h.fig));
+  if(h.check){var t=h.check;t.id=t.id||('hw'+i);var row=el('div','es-ans');var inp=el('input');inp.type='text';inp.setAttribute('inputmode','decimal');inp.placeholder='твой ответ';inp.setAttribute('aria-label','Ответ домашней задачи: число');
+    var uc=unitCtl(t.units);var go=el('button','btn','Сверить');go.type='button';row.appendChild(inp);row.appendChild(uc);row.appendChild(go);li.appendChild(row);
+    var fb=el('p','note');fb.hidden=true;fb.setAttribute('aria-live','polite');li.appendChild(fb);
+    function ck(){var v=parse(inp.value),u=readUnit(uc);fb.hidden=false;
+      if(isNaN(v)||!u){fb.className='note bad';fb.textContent='Введи число и выбери единицу.';return}
+      var r=judge(t,v,u);if(r.ok){fb.className='note good';fb.innerHTML='<b>Сходится.</b> Не забудь оформить решение в тетради.';if(state[t.id]!=='ok'){state[t.id]='ok';save();give('es-'+t.id,5,'Домашняя задача')}}
+      else{fb.className='note bad';fb.innerHTML=r.msg}}
+    go.addEventListener('click',ck);inp.addEventListener('keydown',function(e){if(e.key==='Enter')ck()})}
+  hw.appendChild(li)})}
+
+try{renderExample();renderTasks();renderHome()}catch(e){if(window.console)console.error('esep',e)}
+})();
+</script>
 </body></html>
