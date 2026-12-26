@@ -1,0 +1,126 @@
+name: Export final lesson videos 01-24
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/export-final-videos.yml
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout final published lessons
+        uses: actions/checkout@v4
+      - name: Extract embedded MP4s and reassemble published video chunks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, csv, hashlib, re, subprocess, zipfile
+          from pathlib import Path
+
+          out = Path("AIDE-final-videos-1-24")
+          out.mkdir(exist_ok=True)
+          manifest = []
+          missing = []
+          magic = re.compile(rb'data:video/(mp4|webm);base64,([A-Za-z0-9+/=]+)')
+          for lesson in range(1, 25):
+              html_path = Path(f"physics-{lesson}.html")
+              if not html_path.is_file():
+                  missing.append(f"{lesson:02d}: published HTML not found")
+                  continue
+              html = html_path.read_bytes()
+              lesson_dir = out / f"lesson-{lesson:02d}"
+              seen = set()
+              videos = []
+              for m in magic.finditer(html):
+                  fmt = m.group(1).decode()
+                  if fmt != "mp4":
+                      continue  # MP4 is the preferred equivalent of any duplicate WebM
+                  try:
+                      payload = base64.b64decode(m.group(2), validate=True)
+                  except Exception as e:
+                      missing.append(f"{lesson:02d}: invalid embedded MP4 ({e})")
+                      continue
+                  if len(payload) < 1024 or b"ftyp" not in payload[:32]:
+                      missing.append(f"{lesson:02d}: skipped invalid embedded video")
+                      continue
+                  digest = hashlib.sha256(payload).hexdigest()
+                  if digest in seen:
+                      continue
+                  seen.add(digest)
+                  lesson_dir.mkdir(exist_ok=True)
+                  ident = f"{len(videos)+1:02d}"
+                  if lesson == 1 and len(videos) < 2:
+                      ident += "-kk" if len(videos) == 0 else "-ru"
+                  dest = lesson_dir / f"lesson-{lesson:02d}-video-{ident}.mp4"
+                  dest.write_bytes(payload)
+                  videos.append(dest)
+              part_names = list(dict.fromkeys(
+                  v.decode() for v in re.findall(
+                      rb'film\d+-[a-zA-Z0-9-]+?\.bin', html
+                  )
+              ))
+              if part_names:
+                  lesson_dir.mkdir(exist_ok=True)
+                  dest = lesson_dir / f"lesson-{lesson:02d}-video-{len(videos)+1:02d}.mp4"
+                  if all(Path(p).is_file() for p in part_names):
+                      with dest.open("wb") as file:
+                          for p in part_names:
+                              with open(p, "rb") as part:
+                                  while chunk := part.read(1024 * 1024):
+                                      file.write(chunk)
+                      videos.append(dest)
+                  else:
+                      missing.append(f"{lesson:02d}: missing published video chunks: " +
+                                     ", ".join(p for p in part_names if not Path(p).is_file()))
+              if not videos:
+                  missing.append(f"{lesson:02d}: no MP4 found in published lesson")
+              for video in videos:
+                  p = subprocess.run(
+                      ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                       "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
+                      capture_output=True, text=True
+                  )
+                  duration = p.stdout.strip() if p.returncode == 0 else "ffprobe failed"
+                  if p.returncode != 0:
+                      missing.append(f"{lesson:02d}: video verification failed: {video.name}")
+                  manifest.append([lesson, str(video.relative_to(out)), video.stat().st_size,
+                                   hashlib.sha256(video.read_bytes()).hexdigest(), duration])
+                  print(f"Lesson {lesson:02d}: {video.name} ({video.stat().st_size:,} bytes, {duration}s)")
+          with (out / "MANIFEST.csv").open("w", newline="", encoding="utf-8") as file:
+              writer = csv.writer(file)
+              writer.writerow(["Lesson", "File", "Bytes", "SHA256", "Duration_seconds"])
+              writer.writerows(manifest)
+          (out / "README.txt").write_text(
+              "Final MP4 videos exported directly from the published GitHub HTML lessons 1-24.\n"
+              "Embedded MP4s were decoded without re-encoding. Video chunks for lessons 23 "
+              "and 24 were concatenated in their published playback order.\n"
+              "WebM alternatives were not included when MP4 was available.\n\n"
+              "NOTES:\n" + "\n".join(missing) + "\n",
+              encoding="utf-8"
+          )
+          with zipfile.ZipFile("AIDE-final-videos-1-24.zip", "w",
+                               compression=zipfile.ZIP_STORED, allowZip64=True) as z:
+              for f in sorted(out.rglob("*")):
+                  if f.is_file():
+                      z.write(f, arcname=str(f.relative_to(out.parent)))
+          with zipfile.ZipFile("AIDE-final-videos-1-24.zip") as z:
+              bad = z.testzip()
+              assert bad is None, f"Corrupted ZIP entry: {bad}"
+          print(f"Exported {len(manifest)} final MP4s; ZIP integrity OK")
+          print("Notes:", "; ".join(missing))
+          PY
+      - name: Publish one-click ZIP download on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release delete aide-videos-1-24 --yes --cleanup-tag 2>/dev/null || true
+          gh release create aide-videos-1-24 AIDE-final-videos-1-24.zip \
+            --title "AIDE — final videos from lessons 1–24" \
+            --notes "MP4 videos extracted from the final published HTML lessons 1–24 without transcoding. Includes a per-lesson manifest and notes about lessons without MP4." \
+            --latest=false
